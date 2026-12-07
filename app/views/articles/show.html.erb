@@ -1,0 +1,113 @@
+<div class="mx-auto md:w-2/3 w-full flex">
+  <div class="mx-auto">
+    <% if notice.present? %>
+      <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
+    <% end %>
+    <div style="margin-bottom:2em"
+class="flex 1justify-between items-center">
+      <% if user_signed_in? %>
+        <%= link_to "Edit this article", edit_article_path(@article),
+    class: "rounded-md px-3 py-2 bg-green-600
+    hover:bg-green-400 text-white 1block font-medium"
+        %>
+        <div class="inline-block ml-1">
+          <%= button_to "Destroy this article", article_path(@article), method: :delete,
+          class: "bg-red-600 1mt-1 rounded-md px-3 py-2
+          text-white 1bg-gray-100 font-medium" %>
+        </div>
+      <% end %>
+      <%= link_to "Back to articles", articles_path,
+class: "rounded-md px-3 py-2 bg-gray-600
+hover:bg-gray-400 text-white 1block font-medium"
+      %>
+      <div class="inline-block ml-1">
+        <%= link_to "New article", new_article_path,
+        class: "rounded-md px-3.5 py-2.5 bg-blue-600
+        hover:bg-blue-400 text-white 1block font-medium"
+        %>
+      </div>
+    </div>
+    <h3 style="margin-bottom:0.3em"
+    class="dark:text-slate-400 block font-medium mb-1 text-3xl">
+      <%= @article.title %></h3>
+    <h5 style="margin-bottom:0.3em"
+    class="block font-medium mb-1 text-2xl">
+      <%= @article.name %>
+    </h5>
+    <h6>
+      <strong class="block font-medium mb-1">
+      <% @article.tags.each do |tag| %>
+        <%= link_to tag, style:"text-decoretion:none" do %>
+          <spat class="tag"><%= tag.name.capitalize %></spat>
+        <% end %>
+      <% end %>
+      </strong>
+    </h6>
+    <h6 class="block font-medium mb-1 text-1xl">
+      <time class="block dateline
+      dark:text-slate-400 1text-muted" role="" itemprop="datePublished" datetime="28.03.2023 09:13" data-timestamp="1679987580">
+        <small><%= @article.publish %></small>
+      </time>
+    </h6>
+    <div id="navbar" class="1collapse">
+      <ul class="nav navbar-nav">
+        <li style="width:650px; heigh:auto"
+        class="">
+          <% if @article.image.attached? %>
+            <%= link_to image_tag(@article.image,
+            style:"width:640px; heigh:auto"), @article.image %>
+          <% end %>
+        <li style="margin-top:2em; margin-bottom:2em;
+        width:29em; heigh:auto">
+          <%= @article.body %>
+        </li>
+        <li class="">
+          <% if @article.pictures.attached? %>
+            <% @article.pictures.each do |attachment| %>
+              <% if attachment.image? %>
+                <%= image_tag attachment, width: "200px" %>
+              <% elsif attachment.audio? %>
+                <audio controls>
+                  <source src="<%= rails_blob_url(attachment) %>"
+                    type="<%= attachment.content_type %>" />
+                </audio>
+              <% elsif attachment.video? %>
+                <video controls width="720">
+                  <source src="<%= rails_blob_url(attachment) %>"
+                    type="<%= attachment.content_type %>" />
+                </video>
+              <% else %>
+                <%= link_to attachment.filename,
+                rails_blob_path(attachment, disposition: "attachment") %>
+              <% end %>
+            <% end %>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+    <div style="margin-top:2em;"
+    class="1flex 1justify-between items-center">
+      <% if user_signed_in? %>
+        <%= link_to "Edit this article", edit_article_path(@article),
+        class: "bg-green-700 mt-1 rounded-md
+        px-3 py-2 text-white inline-block font-medium"
+        %>
+        <div class="inline-block ml-1">
+          <%= button_to "Destroy this article", article_path(@article), method: :delete,
+      class: "bg-red-600 mt-1 rounded-md
+          px-3.5 py-2.5 inline-block text-white font-medium" %>
+        </div>
+      <% end %>
+      <%= link_to "Back to articles", articles_path,
+      class: "bg-gray-600 ml-1 mt-1 rounded-md
+      px-3.5 py-2.5 text-white inline-block font-medium"
+      %>
+      <div class="inline-block ml-1">
+        <%= link_to "New article", new_article_path,
+        class: "rounded-md bg-blue-600 block
+      px-3 py-2 hover:bg-blue-400 text-white font-medium"
+        %>
+      </div>
+    </div>
+  </div>
+</div>
