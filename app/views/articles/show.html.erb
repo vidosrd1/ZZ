@@ -7,18 +7,18 @@
 class="flex 1justify-between items-center">
       <% if user_signed_in? %>
         <%= link_to "Edit this article", edit_article_path(@article),
-    class: "rounded-md px-3 py-2 bg-green-600
+    class: "rounded-md px-3 py-2 bg-green-700
     hover:bg-green-400 text-white 1block font-medium"
         %>
         <div class="inline-block ml-1">
           <%= button_to "Destroy this article", article_path(@article), method: :delete,
           class: "bg-red-600 1mt-1 rounded-md px-3 py-2
-          text-white 1bg-gray-100 font-medium" %>
+          text-white hover:bg-gray-400 font-medium" %>
         </div>
       <% end %>
       <%= link_to "Back to articles", articles_path,
-class: "rounded-md px-3 py-2 bg-gray-600
-hover:bg-gray-400 text-white 1block font-medium"
+  class: "bg-gray-600 ml-1 1mt-1 rounded-md
+  px-3 py-2 hover:bg-gray-400 text-white inline-block font-medium"
       %>
       <div class="inline-block ml-1">
         <%= link_to "New article", new_article_path,
@@ -86,28 +86,29 @@ hover:bg-gray-400 text-white 1block font-medium"
       </ul>
     </div>
     <div style="margin-top:2em;"
-    class="1flex 1justify-between items-center">
-      <% if user_signed_in? %>
-        <%= link_to "Edit this article", edit_article_path(@article),
-        class: "bg-green-700 mt-1 rounded-md
-        px-3 py-2 text-white inline-block font-medium"
-        %>
-        <div class="inline-block ml-1">
-          <%= button_to "Destroy this article", article_path(@article), method: :delete,
-      class: "bg-red-600 mt-1 rounded-md
-          px-3.5 py-2.5 inline-block text-white font-medium" %>
-        </div>
-      <% end %>
-      <%= link_to "Back to articles", articles_path,
-      class: "bg-gray-600 ml-1 mt-1 rounded-md
-      px-3.5 py-2.5 text-white inline-block font-medium"
+    class="flex 1justify-between items-center">
+    <% if user_signed_in? %>
+      <%= link_to "Edit this article", edit_article_path(@article),
+  class: "rounded-md px-3 py-2 bg-green-700
+  hover:bg-green-400 text-white 1block font-medium"
       %>
       <div class="inline-block ml-1">
-        <%= link_to "New article", new_article_path,
-        class: "rounded-md bg-blue-600 block
-      px-3 py-2 hover:bg-blue-400 text-white font-medium"
-        %>
+        <%= button_to "Destroy this article", article_path(@article), method: :delete,
+        class: "bg-red-600 1mt-1 rounded-md
+        px-3 py-2 hover:bg-gray-400
+        text-white font-medium" %>
       </div>
+    <% end %>
+    <%= link_to "Back to articles", articles_path,
+class: "bg-gray-600 ml-1 1mt-1 rounded-md
+px-3 py-2 hover:bg-gray-400 text-white inline-block font-medium"
+    %>
+    <div class="inline-block ml-1">
+      <%= link_to "New article", new_article_path,
+      class: "rounded-md px-3.5 py-2.5 bg-blue-600
+      hover:bg-blue-400 text-white 1block font-medium"
+      %>
+    </div>
     </div>
   </div>
 </div>

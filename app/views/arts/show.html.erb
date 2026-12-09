@@ -7,22 +7,25 @@
      class="flex justify-between items-center">
       <% if user_signed_in? %>
         <%= link_to "Edit this art", edit_art_path(@art),
-        class: "bg-orange-600 1bg-blue-600 mt-1 rounded-md py-2 px-3
+        class: "bg-green-700 mt-1 rounded-md
+        px-3 py-2 hover:bg-gray-400
         text-white inline-block font-medium
         1text-orange-500" %>
         <div class="inline-block ml-1">
           <%= button_to "Destroy this art", art_path(@art), method: :delete,
-          class: "bg-red-600 mt-1 rounded-md py-2 px-3
-          text-white 1bg-gray-100 font-medium" %>
+          class: "bg-red-600 mt-1 rounded-md
+          px-3 py-2 hover:bg-gray-400
+          text-white font-medium" %>
         </div>
       <% end %>
       <%= link_to "Back to arts", arts_path,
       class: "bg-gray-500 ml-1 mt-1 rounded-lg py-2 px-3
-      text-white 1bg-gray-100 1inline-block font-medium" %>
+      text-white hover:bg-gray-400 inline-block font-medium" %>
       <div class="inline-block ml-1">
         <%= link_to "New art", new_art_path,
-        class: "bg-blue-600 mt-1 rounded-md py-2 px-3
-        1block inline-block font-medium text-white" %>
+        class: "bg-blue-600 mt-1 rounded-md
+        px-3 py-2 hover:bg-blue-400
+        inline-block font-medium text-white" %>
       </div>
     </div>
     <h3 class="text-4xl block font-medium

@@ -15,17 +15,20 @@
     <%= form.label :title, style: "display: block" %>
     <%= form.text_field :title %>
   </div>
-
   <div>
     <%= form.label :name, style: "display: block" %>
     <%= form.text_field :name %>
   </div>
-
+  <div>
+    <%= form.label :image, style: "display: block" %>
+    <%= form.file_field :image,
+    class: "block shadow rounded-md 1border 1border-gray-200
+    1dark:text-slate-800 outline-none px-3 py-2 mt-2 1w-full" %>
+  </div>
   <div>
     <%= form.label :body, style: "display: block" %>
     <%= form.rich_textarea :body %>
   </div>
-
   <div>
     <%= form.submit %>
   </div>

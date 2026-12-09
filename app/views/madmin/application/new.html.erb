@@ -1,0 +1,11 @@
+<%= content_for :title, t("madmin.titles.new", name: resource.friendly_name) %>
+
+<header class="header">
+  <h1>
+    <%= link_to resource.friendly_plural_name, resource.index_path %>
+    /
+    <strong><%= t("madmin.titles.new", name: resource.friendly_name) %></strong>
+  </h1>
+</header>
+
+<%= render partial: "form", locals: { record: @record, resource: resource } %>
