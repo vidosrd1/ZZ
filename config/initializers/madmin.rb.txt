@@ -1,0 +1,11 @@
+# config/initializers/madmin.rb
+ActiveSupport.on_load(:madmin_resource) do
+  # self == Madmin::Resource, so `extend` adds class-level DSL to every resource
+  #extend MyAdmin::ResourceExtensions
+  extend ZZAdmin::ResourceExtensions
+end
+
+ActiveSupport.on_load(:madmin_base_controller) do
+  # self == Madmin::BaseController
+  rescue_from Pundit::NotAuthorizedError, with: :admin_not_authorized
+end
