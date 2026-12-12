@@ -18,7 +18,7 @@ gem "solid_cable"
 gem "bootsnap", require: false
 gem "kamal", require: false
 gem "thruster", require: false
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.3"
 gem 'devise'#, '~> 5.0'
 gem 'madmin'#, '~> 2.3', '>= 2.3.2'
 gem 'faker'#, '~> 3.6'
